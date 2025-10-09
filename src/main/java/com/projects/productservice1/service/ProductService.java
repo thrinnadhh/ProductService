@@ -7,6 +7,8 @@ import com.projects.productservice1.models.Product;
 import java.util.List;
 
 public interface ProductService {
+
+
     ProductResponseDTO getProductById(Long id);
     List<ProductResponseDTO> getAllProducts();
     ProductResponseDTO saveProduct(ProductRequestDTO productRequestDTO);

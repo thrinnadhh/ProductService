@@ -42,11 +42,11 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponseDTO saveProduct(ProductRequestDTO productRequestDTO) {
-        Boolean existedProduct = productRepository.existsByName(productRequestDTO.getName());
-        if(existedProduct){
-            Product product = new Product();
-            product.setName(productRequestDTO.getName());
-            product.setDescription(productRequestDTO.getDescription());
+        int quantity = productRequestDTO.getQuantity();
+        Optional<Product> optionalProduct = productRepository.findByName(productRequestDTO.getName());
+        Product product;
+        if(optionalProduct.isPresent()){
+            product = optionalProduct.get();
             product.setPrice(productRequestDTO.getPrice());
             product.setQuantity(productRequestDTO.getQuantity()+1);
             product.setImage(productRequestDTO.getImage());
@@ -54,7 +54,7 @@ public class ProductServiceImpl implements ProductService{
             productRepository.save(product);
             return productResponseDTOMapper.toResponseDto(product); // best to return DTO
         }
-        Product product = productResponseDTOMapper.toModel(productRequestDTO);
+        product = productResponseDTOMapper.toModel(productRequestDTO);
         productRepository.save(product);
         return productResponseDTOMapper.toResponseDto(product); // best to return DTO
     }
