@@ -13,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1")
+@Qualifier("fakeStoreProductService")
 public class ProductController {
     private final ProductService productService;
 //    By default Spring uses the class name with the first letter in lowercase as the bean name

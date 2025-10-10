@@ -1,5 +1,6 @@
 package com.projects.productservice1.mapper;
 
+import com.projects.productservice1.dtos.FakeStoreProductDTO;
 import com.projects.productservice1.dtos.ProductRequestDTO;
 import com.projects.productservice1.dtos.ProductResponseDTO;
 import com.projects.productservice1.models.Product;
@@ -40,5 +41,13 @@ public class ProductResponseDTOMapper {
         product.setImage(productRequestDTO.getImage());
         product.setCategory(productRepository.findById(productRequestDTO.getCategoryId()).orElse(null).getCategory());
         return product;
+    }
+
+    public ProductResponseDTO toProductResponseDTO(FakeStoreProductDTO fakeStoreProductDTO){
+        ProductResponseDTO productResponseDTO = new ProductResponseDTO();
+        productResponseDTO.setName(fakeStoreProductDTO.getTitle());
+        productResponseDTO.setImage(fakeStoreProductDTO.getImage());
+        productResponseDTO.setPrice(fakeStoreProductDTO.getPrice());
+        return productResponseDTO;
     }
 }
