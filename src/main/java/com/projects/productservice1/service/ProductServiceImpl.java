@@ -1,5 +1,6 @@
 package com.projects.productservice1.service;
 
+import com.projects.productservice1.Exceptions.ProductNotFoundException;
 import com.projects.productservice1.dtos.ProductRequestDTO;
 import com.projects.productservice1.dtos.ProductResponseDTO;
 import com.projects.productservice1.mapper.ProductResponseDTOMapper;
@@ -61,11 +62,32 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponseDTO updateProduct(Long id,ProductRequestDTO productRequestDTO) {
-        return null;
+        Optional<Product> optionalProduct = productRepository.findById(id);
+        if(optionalProduct.isPresent()){
+            Product product = optionalProduct.get();
+            product.setName(productRequestDTO.getName());
+            product.setPrice(productRequestDTO.getPrice());
+            product.setQuantity(productRequestDTO.getQuantity());
+            product.setImage(productRequestDTO.getImage());
+            product.setCategory(productRepository.findById(productRequestDTO.getCategoryId()).orElse(null).getCategory());
+            productRepository.save(product);
+            return productResponseDTOMapper.toResponseDto(product); // best to return DTO
+        }
+        else{
+            throw new RuntimeException("Product not found with id: " + id);
+        }
     }
 
     @Override
     public ProductResponseDTO deleteProduct(Long id) {
-        return null;
+        Optional<Product> optionalProduct = productRepository.findById(id);
+        if(optionalProduct.isPresent()){
+            Product product = optionalProduct.get();
+            productRepository.delete(product);
+            return productResponseDTOMapper.toResponseDto(product); // best to return DTO
+        }
+        else{
+            throw new ProductNotFoundException("Product not found with id: " + id);
+        }
     }
 }
