@@ -6,12 +6,14 @@ import com.projects.productservice1.dtos.ProductResponseDTO;
 import com.projects.productservice1.mapper.ProductResponseDTOMapper;
 import com.projects.productservice1.models.Product;
 import com.projects.productservice1.repository.ProductRepository;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service("productServiceImpl")
+@Primary
 public class ProductServiceImpl implements ProductService{
 
     private final ProductRepository productRepository;
